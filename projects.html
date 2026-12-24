@@ -1,128 +1,255 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Biomedical engineering and technical projects by Abie Thattamparambil.">
-  <title>Abie Thattamparambil - Projects</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Abie Thattamparambil</title>
+<meta name="description" content="Biomedical engineering projects by Abie Thattamparambil: a 3D cardiac activation display, a motorised hand orthosis, ECG sleep-apnea detection, PET adaptive dose painting and more.">
+<meta property="og:title" content="Projects — Abie Thattamparambil">
+<meta property="og:description" content="Nine biomedical engineering projects, with reports, videos and results.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(){document.documentElement.classList.add('js');
+try{var s=localStorage.getItem('abie-theme');
+document.documentElement.setAttribute('data-theme',
+  s||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+}catch(e){}})();
+</script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="header-left"><h1>Abie Thattamparambil</h1></div>
-      <div class="header-right">
-        <nav aria-label="Main navigation">
-          <a href="index.html">About Me</a>
-          <a class="active" href="projects.html">Projects</a>
-          <a href="resume.html">Resume</a>
-        </nav>
-      </div>
-    </header>
 
-    <main>
-      <section class="projects-intro">
-        <h2>My Projects</h2>
-        <p>A selection of biomedical engineering, instrumentation, and software projects.</p>
-      </section>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html">Abie Thattamparambil<span>Biomedical Engineering</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="resume.html">Resume</a>
+      <button class="theme" type="button" aria-label="Switch to the dark theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
 
-      <section class="projects-container">
-        <article class="project-item">
-          <h3>Motorized 3D-Printed Orthosis for Hand Rehabilitation</h3>
-          <video controls preload="metadata" aria-label="Motorized hand orthosis project video">
-            <source src="My Movie.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <a href="Project 1.pdf" class="button" target="_blank" rel="noopener noreferrer">Research Paper</a>
-          <p>
-            Designed and developed a low-cost, 3D-printed hand exoskeleton to assist people experiencing
-            hand immobility due to neuromuscular conditions. Worked in a team of four to integrate EMG
-            sensors with an Arduino so detected muscle contractions could control motor functions.
-            The project received an A+.
-          </p>
-        </article>
+<!-- frame.js inserts the scroll presentation above this list and hides the
+     list. Everything below stays in the document and is the page when
+     JavaScript, WebGL or screen width will not support the presentation. -->
+<main class="page pwrap">
 
-        <article class="project-item">
-          <h3>Arduino-Based Breathalyzer for Blood Alcohol Estimation</h3>
-          <p>
-            Designed and calibrated a low-cost breathalyzer using the MQ-3 alcohol sensor and Arduino
-            to estimate blood alcohol concentration (BAC) from breath alcohol concentration (BrAC)
-            readings. Calibrated sensor readings and implemented a voltage-divider circuit with a
-            Wheatstone bridge to improve measurement accuracy.
-          </p>
-          <a href="BME674_Breathalyzer_Report.pdf" class="button" target="_blank" rel="noopener noreferrer">Research Paper</a>
-          <embed src="BME674_Breathalyzer_Report.pdf" type="application/pdf" title="Breathalyzer project report">
-        </article>
-
-        <article class="project-item">
-          <h3>Machine Learning Model for Kidney Cancer Detection</h3>
-          <img src="images/Project 3.png" alt="Kidney cancer machine learning project" class="project-image">
-          <p>
-            Developed a machine learning model using more than 10,000 CT and PET scans to classify
-            kidney images as normal or tumour cases, achieving 92% reported accuracy. Applied generative
-            AI techniques and data augmentation to increase dataset diversity and improve classification.
-          </p>
-          <a href="https://github.com/Abiesjt/kidney_cancer_classifier" class="button" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-        </article>
-
-        <article class="project-item">
-          <h3>Interfacing an Analog Temperature Sensor with a PIC24 Microcontroller</h3>
-          <p>
-            Interfaced an analog temperature sensor with a PIC24 microcontroller to acquire and process
-            temperature readings, applying embedded programming and peripheral configuration.
-          </p>
-          <a href="Project 2.pdf" class="button" target="_blank" rel="noopener noreferrer">Research Paper</a>
-          <embed src="Project 2.pdf" type="application/pdf" title="PIC24 temperature sensor project report">
-        </article>
-
-        <article class="project-item">
-          <h3>Application of Hydrogel Polymers for Skin Regeneration</h3>
-          <p>
-            Reviewed the application and efficacy of hydrogel polymers for skin regeneration, focusing
-            on their potential use in biomedical and tissue-engineering applications.
-          </p>
-          <a href="BME 423 TERM REPORT.pdf" class="button" target="_blank" rel="noopener noreferrer">Research Paper</a>
-          <embed src="BME 423 TERM REPORT.pdf" type="application/pdf" title="Hydrogel polymers term report">
-        </article>
-      </section>
-    </main>
-
-    <footer>
-      <p>Contact: <a href="mailto:abie.thattamparambil@torontomu.ca">abie.thattamparambil@torontomu.ca</a></p>
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/abie-sunny-991869218/" target="_blank" rel="noopener noreferrer">
-          <img src="images/linkedin.png" alt="LinkedIn" class="social-icon">
-        </a>
-        <a href="https://github.com/Abiesjt" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </footer>
+  <div class="intro">
+    <h1>Projects</h1>
+    <p>Nine projects across instrumentation, signal processing, machine learning and
+      radiation physics. Reports and demos are attached to each.</p>
   </div>
 
-  <script>
-    (() => {
-      const projectCards = document.querySelectorAll('.project-item');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <article class="project" data-shape="heart" data-year="Capstone · 2026">
+    <div class="pnum">01</div>
+    <h2>Programmable 3D Cardiac Activation Display</h2>
+    <div class="pyear">Capstone · 2026</div>
+    <p class="desc">A portable physical heart model that replays cardiac mapping data through an
+      embedded LED matrix. I lead the software and GUI side: multichannel electrogram data is
+      interpolated across the surface, activation is detected beat by beat, and the resulting
+      isochronal map is segmented and driven onto the LED display at 60 frames per second so the
+      wavefront reads as continuous motion. A microcontroller handles demultiplexing and the
+      wired and wireless link back to the PC.</p>
+    <ul class="tags">
+      <li>MATLAB</li><li>GUI</li><li>Interpolation</li><li>Activation detection</li><li>Microcontroller</li>
+    </ul>
+    <div class="assets"></div>
+    <div class="media" data-label="Activation maps" data-icon="video">
+      <figure>
+        <video src="media/capstone-activation-maps.mp4" poster="images/poster-capstone.jpg" controls loop muted playsinline preload="none"></video>
+        <figcaption>Activation maps across all beats, rendered on the 3D heart model. Colour is
+          activation time — red is earliest, blue latest — with the recording electrodes overlaid.</figcaption>
+      </figure>
+    </div>
+  </article>
 
-      if (reducedMotion || !('IntersectionObserver' in window)) return;
+  <article class="project" data-shape="hand" data-year="2022">
+    <div class="pnum">02</div>
+    <h2>Motorized 3D-Printed Orthosis for Hand Rehabilitation</h2>
+    <div class="pyear">2022</div>
+    <p class="desc">A low-cost 3D-printed hand exoskeleton for people who have lost hand mobility
+      to neuromuscular conditions. Surface EMG sensors pick up the user's own muscle contractions,
+      an Arduino interprets them, and motors drive the finger assist. Built in a team of four,
+      from the mechanical design through to the sensor layout and control. Graded A+.</p>
+    <ul class="tags">
+      <li>EMG</li><li>Arduino</li><li>SolidWorks</li><li>3D printing</li>
+    </ul>
+    <div class="assets">
+      <a class="asset" href="reports/orthosis-hand-rehabilitation.pdf" data-report target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Research paper</span></a>
+    </div>
+    <div class="media" data-label="Demonstration" data-icon="video">
+      <figure>
+        <video src="media/orthosis-demo.mp4" poster="images/poster-orthosis.jpg" controls playsinline preload="none"></video>
+        <figcaption>The orthosis driving finger extension from EMG input.</figcaption>
+      </figure>
+    </div>
+  </article>
 
-      const observer = new IntersectionObserver((entries, activeObserver) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            activeObserver.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.08,
-        rootMargin: '0px 0px -7% 0px'
-      });
+  <article class="project" data-shape="network" data-year="BME777 · 2026">
+    <div class="pnum">03</div>
+    <h2>Hospital Admission Urgency Classification</h2>
+    <div class="pyear">BME777 · 2026</div>
+    <p class="desc">Predicting whether a hospital visit was an emergency from the patient record.
+      101,765 diabetic patient visits across 130 hospitals were cleaned and filtered in PySpark
+      down to the 7,024 whose primary diagnosis fell in the ICD-9 0–199 range, then classified in
+      MATLAB. Maximum-variance feature selection picked the diagnosis code and lab-procedure count.
+      Naive Bayes on the diagnosis code collapsed to the 62.1% majority baseline and the linear
+      SVM reached 67.8%, because a single straight boundary cannot act on a code that separates
+      the classes band by band. The neural network, able to carve the feature space into regions,
+      reached 75.4%.</p>
+    <ul class="tags">
+      <li>PySpark</li><li>MATLAB</li><li>Neural network</li><li>SVM</li><li>Bootstrap</li>
+    </ul>
+    <div class="assets">
+      <a class="asset" href="reports/hospital-admission-classification-bme777.pdf" data-report target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Research paper</span></a>
+    </div>
+  </article>
 
-      projectCards.forEach((card) => {
-        card.classList.add('reveal-on-scroll');
-        observer.observe(card);
-      });
-    })();
-  </script>
+  <article class="project" data-shape="molecule" data-year="2025">
+    <div class="pnum">04</div>
+    <h2>Arduino Breathalyzer for Blood Alcohol Estimation</h2>
+    <div class="pyear">Jan – Apr 2025</div>
+    <p class="desc">A low-cost breathalyzer built around the MQ-3 alcohol sensor and an Arduino,
+      estimating blood alcohol concentration from measured breath alcohol. The sensor response was
+      calibrated against known concentrations, and a voltage divider with a Wheatstone bridge was
+      added to pull a usable signal out of a small resistance change.</p>
+    <ul class="tags">
+      <li>MQ-3 sensor</li><li>Arduino</li><li>Wheatstone bridge</li><li>Calibration</li>
+    </ul>
+    <div class="assets">
+      <a class="asset" href="reports/breathalyzer-mq3.pdf" data-report target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Research paper</span></a>
+    </div>
+  </article>
 
+  <article class="project" data-shape="lungs" data-year="BME772 · 2026">
+    <div class="pnum">05</div>
+    <h2>ECG Sleep Apnea Detection</h2>
+    <div class="pyear">BME772 · 2026</div>
+    <p class="desc">Classifying every minute of an overnight recording as apnea or normal breathing
+      from a single ECG lead, so that screening does not need full polysomnography. Across 34
+      recordings, R-peaks were detected with a Pan-Tompkins pipeline and 16,352 minutes passed
+      signal-quality checks. Heart rate variability and ECG-derived respiration were then compared
+      head to head under leave-one-group-out cross-validation: each reached an AUC near 0.71 alone,
+      HRV better at identifying normal minutes and EDR better at catching apnea. Combining them
+      raised accuracy to 72.6% and AUC to 0.80.</p>
+    <ul class="tags">
+      <li>Pan-Tompkins</li><li>HRV</li><li>EDR</li><li>Logistic regression</li><li>Welch PSD</li>
+    </ul>
+    <div class="assets">
+      <a class="asset" href="reports/ecg-sleep-apnea-detection-bme772.pdf" data-report target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Research paper</span></a>
+    </div>
+  </article>
+
+  <article class="project" data-shape="kidney" data-year="2024">
+    <div class="pnum">06</div>
+    <h2>Machine Learning Model for Kidney Cancer Detection</h2>
+    <div class="pyear">Aug – Sep 2024</div>
+    <p class="desc">A classifier that separates cancerous from non-cancerous kidney images across
+      more than 10,000 CT and PET scans, reaching 92% accuracy. Generative techniques and data
+      augmentation were used to widen the diversity of the training set and reduce the model's
+      dependence on how any one scanner renders tissue.</p>
+    <ul class="tags">
+      <li>TensorFlow</li><li>CT / PET</li><li>Data augmentation</li><li>Python</li>
+    </ul>
+    <div class="assets">
+      <a class="asset" href="https://github.com/Abiesjt/kidney_cancer_classifier" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19.9 5 4.9 4.9 0 0 0 19.8.8S18.6.4 16 2.2a13.4 13.4 0 0 0-7 0C6.4.4 5.2.8 5.2.8A4.9 4.9 0 0 0 5.1 5a5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7A3.4 3.4 0 0 0 9 17.9V22"/></svg>
+        <span>View on GitHub</span></a>
+    </div>
+    <div class="media" data-label="Model output" data-icon="image">
+      <figure>
+        <img src="images/kidney-cancer-model.png" alt="Output from the kidney cancer classification model" loading="lazy">
+        <figcaption>Classification output across a batch of scans.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="project" data-shape="head" data-year="BME704 · 2026">
+    <div class="pnum">07</div>
+    <h2>PET Adaptive Dose Painting</h2>
+    <div class="pyear">BME704 · 2026</div>
+    <p class="desc">Hypoxic tissue resists radiation, and it moves during a course of treatment, so
+      a boost planned from a single pre-treatment scan drifts off target. This design re-scans with
+      ¹⁸F-FMISO PET every week and re-plans the 84 Gy boost over the union of the current and
+      previous hypoxic maps, with a spinal-cord interlock that withdraws dose if the projected
+      cumulative limit would be breached. Simulated across ten head-and-neck phantoms, predicted
+      tumour control reached 0.880, against 0.804 for a fixed boost and 0.706 for uniform 70 Gy —
+      and with far less variance between patients.</p>
+    <ul class="tags">
+      <li>MATLAB</li><li>TCP / NTCP</li><li>FMISO PET</li><li>Monte Carlo</li><li>QUANTEC</li>
+    </ul>
+    <div class="assets">
+      <a class="asset" href="reports/pet-adaptive-dose-painting-bme704.pdf" data-report target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Research paper</span></a>
+    </div>
+  </article>
+
+  <article class="project" data-shape="polymer" data-year="BME423">
+    <div class="pnum">08</div>
+    <h2>Application of Hydrogel Polymers for Skin Regeneration</h2>
+    <div class="pyear">BME423</div>
+    <p class="desc">A review of hydrogel polymers used in skin regeneration — how the cross-linked
+      network holds water and mechanical structure, and where that makes it useful across wound
+      healing and tissue engineering.</p>
+    <ul class="tags">
+      <li>Biomaterials</li><li>Tissue engineering</li><li>Hydrogels</li>
+    </ul>
+    <div class="assets">
+      <a class="asset" href="reports/hydrogel-polymers-skin-regeneration.pdf" data-report target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Term report</span></a>
+    </div>
+  </article>
+
+  <article class="project" data-shape="chip" data-year="Embedded">
+    <div class="pnum">09</div>
+    <h2>Interfacing an Analog Temperature Sensor with a PIC24</h2>
+    <div class="pyear">Embedded systems</div>
+    <p class="desc">Reading an analog temperature sensor on a PIC24 microcontroller: configuring
+      the ADC, setting up the peripherals, and converting the raw conversion result into a
+      temperature the program can act on.</p>
+    <ul class="tags">
+      <li>PIC24</li><li>MPLAB X</li><li>ADC</li><li>C</li>
+    </ul>
+    <div class="assets">
+      <a class="asset" href="reports/analog-temperature-sensor-pic24.pdf" data-report target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Research paper</span></a>
+    </div>
+  </article>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>&copy; <span data-year-now>2026</span> Abie Thattamparambil</span>
+    <div class="foot-links">
+      <a href="mailto:abie.thattamparambil@torontomu.ca">abie.thattamparambil@torontomu.ca</a>
+      <a href="https://www.linkedin.com/in/abie-thattamparambil-991869218" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Abiesjt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="assets/frame.js" defer></script>
 </body>
 </html>

@@ -1,47 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Resume of Abie Thattamparambil, Biomedical Engineering student at Toronto Metropolitan University.">
-  <title>Abie Thattamparambil - Resume</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume — Abie Thattamparambil</title>
+<meta name="description" content="Resume of Abie Thattamparambil, biomedical engineering student at Toronto Metropolitan University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .res{padding:clamp(40px,6vw,64px) 0}
+  .res-head{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-end;
+    justify-content:space-between;margin-bottom:26px}
+  .res-head h1{font-size:clamp(27px,4.4vw,40px);letter-spacing:-.03em}
+  .res-head p{color:var(--mut);font-size:13.5px;margin-top:9px}
+  .res-frame{border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+    background:var(--panel);height:min(1180px,128vh)}
+  .res-frame iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+  .res-note{color:var(--mut);font-size:13px;margin-top:16px}
+  .res-note a{color:var(--acc)}
+  @media(max-width:700px){.res-frame{height:76vh}}
+</style>
+<script>
+(function(){document.documentElement.classList.add('js');
+try{var s=localStorage.getItem('abie-theme');
+document.documentElement.setAttribute('data-theme',
+  s||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+}catch(e){}})();
+</script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="header-left"><h1>Abie Thattamparambil</h1></div>
-      <div class="header-right">
-        <nav aria-label="Main navigation">
-          <a href="index.html">About Me</a>
-          <a href="projects.html">Projects</a>
-          <a class="active" href="resume.html">Resume</a>
-        </nav>
-      </div>
-    </header>
 
-    <main>
-      <section class="resume-section">
-        <h2>My Resume</h2>
-        <p class="resume-description">Biomedical Engineering · Toronto Metropolitan University</p>
-        <div class="resume-frame">
-          <embed src="Abie-Thattamparambil-Resume.pdf?v=20261103" type="application/pdf" title="Abie Thattamparambil resume">
-        </div>
-        <div class="button-container">
-          <a href="Abie-Thattamparambil-Resume.pdf?v=20261103" download class="button">Download Resume</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>Contact: <a href="mailto:abie.thattamparambil@torontomu.ca">abie.thattamparambil@torontomu.ca</a></p>
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/abie-sunny-991869218/" target="_blank" rel="noopener noreferrer">
-          <img src="images/linkedin.png" alt="LinkedIn" class="social-icon">
-        </a>
-        <a href="https://github.com/Abiesjt" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </footer>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html">Abie Thattamparambil<span>Biomedical Engineering</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="resume.html" aria-current="page">Resume</a>
+      <button class="theme" type="button" aria-label="Switch to the dark theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>
+      </button>
+    </nav>
   </div>
+</header>
+
+<main class="page res">
+  <div class="res-head">
+    <div>
+      <h1 class="rv">Resume</h1>
+      <p class="rv">Biomedical Engineering · Toronto Metropolitan University · Expected May 2027</p>
+    </div>
+    <div class="cta rv" style="margin-top:0">
+      <a class="btn" href="Abie-Thattamparambil-Resume.pdf" download>Download PDF</a>
+      <a class="btn btn-ghost" href="Abie-Thattamparambil-Resume.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+  </div>
+
+  <div class="res-frame rv">
+    <iframe src="Abie-Thattamparambil-Resume.pdf#view=FitH" title="Resume of Abie Thattamparambil"></iframe>
+  </div>
+  <p class="res-note">If the document does not display in your browser,
+    <a href="Abie-Thattamparambil-Resume.pdf" target="_blank" rel="noopener">open it in a new tab</a>
+    or download it above.</p>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>&copy; <span data-year-now>2026</span> Abie Thattamparambil</span>
+    <div class="foot-links">
+      <a href="mailto:abie.thattamparambil@torontomu.ca">abie.thattamparambil@torontomu.ca</a>
+      <a href="https://www.linkedin.com/in/abie-thattamparambil-991869218" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Abiesjt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>

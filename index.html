@@ -1,62 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Abie Thattamparambil — Biomedical Engineering student at Toronto Metropolitan University.">
-  <title>Abie Thattamparambil</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abie Thattamparambil — Biomedical Engineering</title>
+<meta name="description" content="Abie Thattamparambil — biomedical engineering student at Toronto Metropolitan University, working across instrumentation, signal processing and machine learning.">
+<meta property="og:title" content="Abie Thattamparambil — Biomedical Engineering">
+<meta property="og:description" content="Instrumentation, signal processing and machine learning. Projects, reports and resume.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+/* Set the theme before first paint so the page never flashes the wrong one. */
+(function(){document.documentElement.classList.add('js');
+try{var s=localStorage.getItem('abie-theme');
+document.documentElement.setAttribute('data-theme',
+  s||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+}catch(e){}})();
+</script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="header-left"><h1>Abie Thattamparambil</h1></div>
-      <div class="header-right">
-        <nav aria-label="Main navigation">
-          <a class="active" href="index.html">About Me</a>
-          <a href="projects.html">Projects</a>
-          <a href="resume.html">Resume</a>
-        </nav>
-      </div>
-    </header>
 
-    <main>
-      <section class="about-container main-content">
-        <div class="about-left">
-          <img src="images/image.jpg" alt="Abie Thattamparambil" class="profile-pic">
-          <h2>Abie Thattamparambil</h2>
-          <p>Biomedical Engineering Student</p>
-          <p class="location">Toronto Metropolitan University · Toronto, ON</p>
-        </div>
-        <div class="about-right">
-          <h1>Hello!</h1>
-          <p>
-            My name is Abie, and I am a Biomedical Engineering student at Toronto Metropolitan University.
-            I am interested in developing practical technology that brings together biomedical instrumentation,
-            embedded systems, medical devices, and data-driven healthcare.
-          </p>
-          <p>
-            I recently completed a Reliability and Process Engineering co-op at Sanofi, where I worked on
-            equipment reliability and maintenance projects in a cGMP vaccine manufacturing environment.
-            I look forward to learning, collaborating, and building technology that can make a difference.
-          </p>
-          <div class="button-container">
-            <a href="projects.html" class="button">View Projects</a>
-            <a href="resume.html" class="button button-secondary">View Resume</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>Contact: <a href="mailto:abie.thattamparambil@torontomu.ca">abie.thattamparambil@torontomu.ca</a></p>
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/abie-sunny-991869218/" target="_blank" rel="noopener noreferrer">
-          <img src="images/linkedin.png" alt="LinkedIn" class="social-icon">
-        </a>
-        <a href="https://github.com/Abiesjt" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </footer>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html">Abie Thattamparambil<span>Biomedical Engineering</span></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="resume.html">Resume</a>
+      <button class="theme" type="button" aria-label="Switch to the dark theme" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>
+      </button>
+    </nav>
   </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1 class="rv">Biomedical engineering, from the sensor to the signal.</h1>
+        <p class="lede rv">I'm a final-year biomedical engineering student at Toronto Metropolitan
+          University. My work sits where instrumentation, signal processing and machine learning
+          meet — ECG and PET analysis, embedded sensing, and physical devices that have to work
+          in someone's hands.</p>
+        <p class="lede rv">I've just finished a year as a Reliability and Process Engineering
+          co-op at Sanofi Pasteur, working on equipment reliability and spare-parts strategy
+          inside a cGMP vaccine manufacturing plant.</p>
+        <div class="cta rv">
+          <a class="btn" href="projects.html">See the projects <span class="arw">&rarr;</span></a>
+          <a class="btn btn-ghost" href="resume.html">Resume</a>
+        </div>
+      </div>
+      <img class="portrait rv" src="images/image.jpg" alt="Abie Thattamparambil" width="196" height="196">
+    </div>
+  </section>
+
+  <section class="strip">
+    <h2 class="rv">Experience</h2>
+    <div class="facts">
+      <div class="fact rv">
+        <div class="when">Sep 2025 – Sep 2026</div>
+        <h3>Sanofi Pasteur — Toronto Site</h3>
+        <p>Reliability and Process Engineering Co-op. Completed 125+ failure effect analyses on
+          obsolete spare parts in a cGMP vaccine plant, validating material compatibility, ratings
+          and NEMA/IP and ATEX requirements. Built Power BI and Excel dashboards tracking NMI and
+          Z4 against shutdown work orders and CAPAs, and co-developed a Poisson safety-stock model
+          from four years of consumption data and equipment criticality scoring.</p>
+      </div>
+      <div class="fact rv">
+        <div class="when">Jan 2025 – Present</div>
+        <h3>Biomedical Engineering Course Union</h3>
+        <p>Corporate Associate. Coordinate outreach to biomedical companies for lab tours,
+          sponsorships and career events, and run the info sessions that come out of them.</p>
+      </div>
+      <div class="fact rv">
+        <div class="when">May – Aug 2022</div>
+        <h3>MBG Corporate Services — Abu Dhabi</h3>
+        <p>Marketing and Business Development intern. Built a tracking system covering 100+
+          companies and used it to target outreach, and supported the business development team
+          with technical presentations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <h2 class="rv">Education</h2>
+    <div class="facts">
+      <div class="fact rv">
+        <div class="when">Expected May 2027</div>
+        <h3>Toronto Metropolitan University</h3>
+        <p>BEng, Biomedical Engineering — Department of Electrical, Computer and Biomedical
+          Engineering. Coursework in signals and systems, biomedical instrumentation, circuits
+          and sensors, microprocessor systems, control systems and bio-robotics, radiation
+          therapy devices, and machine learning and analytics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <h2 class="rv">Tools</h2>
+    <div class="skills rv">
+      <span>MATLAB</span><span>Python</span><span>C / C++</span><span>Arduino</span>
+      <span>PySpark</span><span>TensorFlow</span><span>PyTorch</span><span>HTML / CSS</span>
+      <span>SolidWorks</span><span>MPLAB X</span><span>Proteus</span><span>Multisim</span>
+      <span>Power BI</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>&copy; <span data-year-now>2026</span> Abie Thattamparambil</span>
+    <div class="foot-links">
+      <a href="mailto:abie.thattamparambil@torontomu.ca">abie.thattamparambil@torontomu.ca</a>
+      <a href="https://www.linkedin.com/in/abie-thattamparambil-991869218" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Abiesjt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
