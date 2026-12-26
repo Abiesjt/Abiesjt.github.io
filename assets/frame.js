@@ -40,19 +40,10 @@
   var ovBody = ov.querySelector('#ovBody');
   var ovTitle = ov.querySelector('#ovTitle');
   var ovSub = ov.querySelector('#ovSub');
-  var borrowed = null;     // a .media node moved in from an article
-  var borrowedHome = null;
   var lastFocus = null;
 
   function closeOverlay() {
     if (ov.hidden) return;
-    // hand any borrowed media back to its article before emptying
-    if (borrowed && borrowedHome) {
-      var vid = borrowed.querySelector('video');
-      if (vid) { try { vid.pause(); } catch (e) {} }
-      borrowedHome.appendChild(borrowed);
-    }
-    borrowed = borrowedHome = null;
     ovBody.innerHTML = '';
     ov.hidden = true;
     ov.classList.remove('on');
@@ -93,35 +84,11 @@
     });
   }
 
-  function openMedia(article, title) {
-    var media = article.querySelector('.media');
-    if (!media) return;
-    openOverlay(title, media.getAttribute('data-label') || 'Media', function (body) {
-      borrowedHome = media.parentNode;
-      borrowed = media;
-      body.appendChild(media);
-    });
-  }
-
-  // Give every article that carries media a control to open it, and make
-  // report links open in the overlay rather than navigating away.
+  // Report links -- including the preview image beside each project -- open
+  // the document over the page rather than navigating away.
   articles.forEach(function (article) {
     var title = (article.querySelector('h2') || {}).textContent || 'Project';
-    var media = article.querySelector('.media');
-    var assets = article.querySelector('.assets');
-    if (media && assets) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'asset';
-      b.innerHTML = (media.getAttribute('data-icon') === 'video'
-        ? '<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
-        : '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/>' +
-          '<circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg>') +
-        '<span>' + (media.getAttribute('data-label') || 'View media') + '</span>';
-      b.addEventListener('click', function () { openMedia(article, title); });
-      assets.insertBefore(b, assets.firstChild);
-    }
-    article.querySelectorAll('a.asset[data-report]').forEach(function (a) {
+    article.querySelectorAll('a[data-report]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
@@ -146,6 +113,7 @@
         '<canvas class="frame-canvas" id="frCanvas" aria-hidden="true"></canvas>' +
         '<div class="frame-body"><div class="frame-inner">' +
           '<div class="slide" id="frSlide" aria-live="polite"></div>' +
+          '<div class="slide-media" id="frMedia"></div>' +
         '</div></div>' +
         '<div class="frame-hint" id="frHint">Scroll</div>' +
         '<div class="frame-foot">' +
@@ -162,6 +130,7 @@
   var track = frame.querySelector('#frTrack');
   var stage = frame.querySelector('.frame-stage');
   var slide = frame.querySelector('#frSlide');
+  var mediaPanel = frame.querySelector('#frMedia');
   var railI = frame.querySelector('#frRail');
   var count = frame.querySelector('#frCount');
   var ticks = frame.querySelector('#frTicks');
@@ -180,6 +149,7 @@
   var tickEls = ticks.querySelectorAll('button');
 
   var stageH = 0, step = 0, cur = -1, prog = 0;
+  var panelMedia = null, panelHome = null;
 
   function layout() {
     if (bar) {
@@ -234,6 +204,23 @@
     slide.innerHTML = '';
     while (frag.firstChild) slide.appendChild(frag.firstChild);
 
+    // Move the project's media into the panel, and hand the previous one back
+    // to its own article. Moving rather than cloning keeps a single <video>
+    // element per project, so playback state and memory stay sane.
+    if (panelMedia && panelHome) {
+      var prev = panelMedia.querySelector('video');
+      if (prev) { try { prev.pause(); } catch (err) {} }
+      panelHome.appendChild(panelMedia);
+    }
+    panelMedia = panelHome = null;
+    mediaPanel.innerHTML = '';
+    var m = a.querySelector('.media');
+    if (m) {
+      panelHome = m.parentNode;
+      panelMedia = m;
+      mediaPanel.appendChild(m);
+    }
+
     count.textContent = pad(i);
     Array.prototype.forEach.call(tickEls, function (t, k) {
       t.setAttribute('aria-current', k === i ? 'true' : 'false');
@@ -286,8 +273,12 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    group.position.x = w > 1000 ? 2.9 : (w > 860 ? 2.3 : 0);
-    group.position.z = w > 860 ? 0 : -3.2;
+    // Behind the media card on the right, running off the edge of the stage.
+    // Kept clear of the text column so it can never cost readability.
+    group.position.x = w > 1000 ? 4.1 : 3.3;
+    group.position.y = -0.10;
+    group.position.z = -0.6;
+    group.scale.setScalar(w > 1000 ? 2.75 : 2.15);
   }
 
   function buildMesh(data, col) {
