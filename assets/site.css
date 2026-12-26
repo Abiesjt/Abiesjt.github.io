@@ -123,6 +123,10 @@ html.js .rv.in{opacity:1;clip-path:inset(0 0 -22% 0)}
 .fact p{color:var(--mut);font-size:13.5px;line-height:1.6}
 .fact .edu-line{margin-top:9px}
 .fact .edu-line strong{color:var(--ink);font-weight:600}
+.fact a{color:var(--acc);text-decoration:none;position:relative;font-weight:500}
+.fact a::after{content:'';position:absolute;left:0;bottom:-1px;width:100%;height:1px;
+  background:currentColor;opacity:.45;transition:opacity .3s var(--ease)}
+.fact a:hover::after{opacity:1}
 .skills{display:flex;flex-wrap:wrap;gap:9px}
 .skills span{font-size:12.5px;color:var(--mut);border:1px solid var(--rule);
   padding:5px 11px;border-radius:6px;transition:border-color .3s,color .3s}
